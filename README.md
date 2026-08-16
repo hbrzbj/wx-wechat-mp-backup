@@ -27,7 +27,7 @@
 ## 快速开始
 
 ```bash
-git clone https://github.com/<you>/wechat-mp-backup && cd wechat-mp-backup
+git clone https://github.com/pixel-ju/wechat-mp-backup && cd wechat-mp-backup
 pip install -r requirements.txt
 # 需要本机装有 Google Chrome（推荐）；没有的话: playwright install chromium
 
@@ -65,6 +65,16 @@ python3 step3_wayback.py                                # 可选：去 Wayback M
 ## 免责声明
 
 仅用于备份**你自己有管理权限的公众号**内容。请勿用于抓取他人账号或任何违反微信平台规则的用途。
+
+## 赞赏支持
+
+如果这个工具帮你把多年的文章找了回来，欢迎请作者喝杯咖啡 ☕（微信扫码）：
+
+<p align="center">
+  <img src="assets/wechat-pay.png" alt="微信赞赏码" width="260">
+</p>
+
+也欢迎 Star ⭐、提 Issue 或 PR。
 
 ## License
 
