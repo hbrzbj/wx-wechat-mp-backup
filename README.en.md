@@ -75,6 +75,15 @@ python3 step3_wayback.py                                # optional: look up fail
 - Listing: `cgi-bin/appmsgpublish?sub=list` (publish history, both mass-send and publish records); every raw page is saved to `raw_pages/`.
 - Body: `#js_content`, images from `data-src`; `background-image` URLs and the cover are also fetched; hidden-visibility styles are stripped before conversion to Markdown (markdownify).
 
+## Claude Code Skill
+
+The repo ships a [`skill/`](skill/) folder. Install it and Claude Code will run the whole flow when you ask it to "export my WeChat Official Account articles":
+
+```bash
+git clone https://github.com/pixel-ju/wechat-mp-backup
+cp -r wechat-mp-backup/skill ~/.claude/skills/wechat-mp-backup
+```
+
 ## Disclaimer
 
 For backing up **accounts you administer** only. Do not use it to scrape other people's accounts or in any way that violates WeChat's terms.

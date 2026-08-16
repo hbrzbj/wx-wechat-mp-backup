@@ -1,26 +1,40 @@
 ---
 name: wechat-mp-backup
-description: 备份/导出用户自己的微信公众号全部历史文章（文字+图片+原始HTML+Markdown）。当用户提到"公众号文章导出/备份/迁移/爬取自己的公众号/历史文章下载"时使用。需要用户能扫码登录 mp.weixin.qq.com 后台。
+description: 备份/导出用户自己的微信公众号全部历史文章（正文 Markdown + 全部图片 + 原始 HTML + 元数据），扫一次码即可、可断点续跑。当用户提到"公众号文章导出/备份/迁移/下载自己公众号的历史文章/公众号被封想把文章搬走"时使用。需要用户能用管理员微信扫码登录 mp.weixin.qq.com。Use when the user wants to export, back up or migrate all articles from their own WeChat Official Account.
+version: 1.0.0
+author: pixel-ju (https://github.com/pixel-ju/wechat-mp-backup)
 ---
 
 # 微信公众号历史文章备份
 
+脚本与本 SKILL.md 同目录：`step1_list_articles.py`、`step2_download_articles.py`、`step3_wayback.py`、`make_index.py`。
+项目主页与完整说明：https://github.com/pixel-ju/wechat-mp-backup
+
 ## 何时使用
 用户是公众号管理员，想把自己账号里的历史文章（含图片）全部导出到本地或迁移到其他平台。
+**只用于用户自己有管理权限的账号**；如果用户想抓别人的公众号，说明本工具不适用。
 
 ## 前置条件
-- Python 3.9+，`pip install playwright requests beautifulsoup4 markdownify`
-- 本机安装 Google Chrome（Playwright 自带 Chromium 在微信页面会崩溃/被拦，`curl` 会得到"环境异常"验证页）
+- Python 3.9+：`pip install playwright requests beautifulsoup4 markdownify`
+- 本机安装 Google Chrome（Playwright 自带 Chromium 在微信文章页会崩溃/被拦，纯 `curl` 只能拿到"环境异常"验证页）
 - 用户能用管理员微信扫码
 
 ## 步骤
-1. 复制本 skill 同目录下的 `step1_list_articles.py`、`step2_download_articles.py`、`make_index.py` 到工作目录。
-2. 用 `nohup python3 -u step1_list_articles.py > step1.log 2>&1 &` 后台运行（`-u` 必须，否则日志不刷新），提示用户扫码；脚本检测到 URL 中的 `token=` 即为登录成功，并立刻保存 `mp_login_state.json`（之后不要再让用户扫码）。
-3. 检查 `articles.json`：按年份统计、`is_deleted` 数量、空 `publish_info`（纯文字/图片群发，非图文，正常）。
-4. `python3 step2_download_articles.py --limit 3` 试跑，检查 `output/` 中 md/图片，再全量后台运行；用 `until grep -qE ">>> 完成|Traceback" step2.log; do sleep 15; done` 等待。
-5. `python3 make_index.py` 生成 INDEX.md，向用户汇报：成功篇数、图片数、失败原因分布（已删除 / 发送失败无法查看 / 暂时无法查看 均为微信侧不可恢复）。
+1. 在用户指定的工作目录（没有就新建 `wechat_export/`）里，把本 skill 目录下的 4 个 `.py` 脚本复制过去。
+2. 后台运行 `nohup python3 -u step1_list_articles.py > step1.log 2>&1 &`（`-u` 必须，否则日志不刷新），告诉用户浏览器已弹出、请扫码。脚本检测到 URL 里的 `token=` 即登录成功，并**立刻**把 cookie 存到 `mp_login_state.json`；之后所有步骤自动复用，**不要再让用户扫码**。
+3. 等 `step1.log` 出现 `>>> 完成`，读取 `articles.json`：按年份统计篇数、`is_deleted` 数量；日志里的"空 publish_info, 跳过"是纯文字/图片群发（非图文），属正常。
+4. `python3 step2_download_articles.py --limit 3` 试跑，检查 `output/` 里的 `article.md` 与 `images/`；没问题后后台全量运行 `nohup python3 -u step2_download_articles.py > step2.log 2>&1 &`，用 `until grep -qE ">>> 完成|Traceback" step2.log; do sleep 15; done` 等待（约 10 秒/篇）。
+5. `python3 make_index.py` 生成 `INDEX.md`。向用户汇报：成功篇数、图片总数、体积、失败原因分布，并说明失败类型均为微信侧不可恢复：
+   - `已删除(后台标记 is_deleted)`：作者自己删过，公开页显示"该内容已被发布者删除"，后台 `get_appmsg` 也返回 not found；
+   - `此内容发送失败无法查看` / `该内容暂时无法查看`：当年群发被拒或被平台屏蔽。
+6. 可选：`python3 step3_wayback.py` 去 Wayback Machine 找失败文章的存档（archive.org 限流很严，命中率也不高，如实告知用户）。
+
+## 输出结构
+`output/YYYY-MM-DD_标题/`：`article.md`（front-matter + 本地图片路径）、`article.html`、`page_raw.html`（原页备份）、`images/`、`meta.json`；另有 `articles.json/csv`、`download_log.json`、`INDEX.md`。
 
 ## 坑
-- 老账号后台"发表记录"里会有 `publish_info` 为空的条目，必须跳过而不是崩溃。
-- `is_deleted` 的文章公开页与后台 `get_appmsg` 都拿不到，不必反复尝试；可选跑 `step3_wayback.py` 试 Wayback（archive.org 限流严）。
-- 每篇之间随机等待 3–6 秒，被限频时脚本会自动等待 90 秒重试。
+- 老账号"发表记录"里会有 `publish_info` 为空的条目，必须跳过而不是崩溃（脚本已处理）。
+- 素材库（`appmsg?action=list_ex`）通常是已发表文章的子集，不用指望从中找回已删文章。
+- 每篇之间随机等待 3–6 秒；触发验证页时脚本会等 90 秒重试，不要把间隔调短。
+- 用户如果说"从 2012 年就开始发"，但清单最早只到某年，请如实告知后台记录起点，可能是另一个账号或早期已清理。
+- `mp_login_state.json` 含登录 cookie，绝不能提交到 git 或发给他人。

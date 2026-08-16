@@ -74,6 +74,15 @@ python3 step3_wayback.py                                # 可选：去 Wayback M
 - 列表：`cgi-bin/appmsgpublish?sub=list`（发表记录，含群发与发布），逐页保存原始响应到 `raw_pages/`。
 - 正文：`#js_content`，图片取 `data-src`；同时处理 `background-image` 背景图与封面；隐藏样式清理后转 Markdown（markdownify）。
 
+## Claude Code Skill
+
+仓库自带 [`skill/`](skill/)，安装后在 Claude Code 里说一句"帮我导出公众号文章"即可自动走完整流程：
+
+```bash
+git clone https://github.com/pixel-ju/wechat-mp-backup
+cp -r wechat-mp-backup/skill ~/.claude/skills/wechat-mp-backup
+```
+
 ## 免责声明
 
 仅用于备份**你自己有管理权限的公众号**内容。请勿用于抓取他人账号或任何违反微信平台规则的用途。
