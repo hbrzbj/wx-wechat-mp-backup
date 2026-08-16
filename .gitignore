@@ -1,0 +1,15 @@
+# 登录态（含 cookie，绝不能提交）
+mp_login_state.json
+# 导出结果与中间文件
+output/
+output_wayback/
+raw_pages/
+articles.json
+articles_partial.json
+articles.csv
+download_log.json
+wayback_log.json
+INDEX.md
+*.log
+__pycache__/
+.DS_Store
