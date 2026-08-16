@@ -1,5 +1,7 @@
 # wechat-mp-backup — 把你自己的微信公众号历史文章全部导出
 
+中文 | [English](README.en.md)
+
 > 面向 **公众号管理员本人** 的一键备份工具：扫一次码登录 mp.weixin.qq.com 后台，自动列出全部发表记录，
 > 逐篇下载 **正文 Markdown + 全部图片 + 原始 HTML + 元数据**，可断点续跑。
 > macOS / Linux / Windows 通用，**不需要 PC 微信、不需要抓包证书、不依赖任何第三方服务**。
