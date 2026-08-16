@@ -2,9 +2,36 @@
 
 中文 | [English](README.en.md)
 
-> 面向 **公众号管理员本人** 的一键备份工具：扫一次码登录 mp.weixin.qq.com 后台，自动列出全部发表记录，
+> 面向 **公众号管理员本人** 的一键备份工具：扫一次码登录后台，自动列出全部发表记录，
 > 逐篇下载 **正文 Markdown + 全部图片 + 原始 HTML + 元数据**，可断点续跑。
 > macOS / Linux / Windows 通用，**不需要 PC 微信、不需要抓包证书、不依赖任何第三方服务**。
+
+## 🚀 最简单的用法：装进 Claude Code，说一句话就行（推荐，不懂技术也能用）
+
+如果你在用 [Claude Code](https://claude.com/claude-code)，**不需要看懂任何脚本**。在 Claude Code 里输入两条命令安装：
+
+```
+/plugin marketplace add pixel-ju/wechat-mp-backup
+/plugin install wechat-mp-backup@pixel-ju
+```
+
+然后直接对它说：
+
+> **帮我导出我的公众号全部历史文章**
+
+接下来发生的事：Claude 会自动装依赖、弹出浏览器让你**扫一次码**、拉取全部文章清单、逐篇下载文字和图片、
+生成总索引，最后告诉你成功多少篇、哪些因微信侧原因拿不到。整个过程你只需要扫码那一下。
+
+<details>
+<summary>不用插件市场，手动把 skill 拷进去也可以</summary>
+
+```bash
+git clone https://github.com/pixel-ju/wechat-mp-backup
+cp -r wechat-mp-backup/plugins/wechat-mp-backup/skills/wechat-mp-backup ~/.claude/skills/wechat-mp-backup
+```
+</details>
+
+🛠 会一点命令行、不想装 Claude Code？直接跑脚本也很简单，见下方 [快速开始（脚本方式）](#快速开始脚本方式)。
 
 ## 为什么又造一个轮子
 
@@ -36,7 +63,7 @@
 
 另有 `articles.json / articles.csv`（全部文章清单）、`download_log.json`（每篇成功/失败原因）、`INDEX.md`（总索引）。
 
-## 快速开始
+## 快速开始（脚本方式）
 
 ```bash
 git clone https://github.com/pixel-ju/wechat-mp-backup && cd wechat-mp-backup
@@ -73,15 +100,6 @@ python3 step3_wayback.py                                # 可选：去 Wayback M
 - Playwright 驱动**系统 Chrome**（Playwright 自带 Chromium 在微信文章页会被拦截/崩溃，纯 `curl` 会得到验证页）。
 - 列表：`cgi-bin/appmsgpublish?sub=list`（发表记录，含群发与发布），逐页保存原始响应到 `raw_pages/`。
 - 正文：`#js_content`，图片取 `data-src`；同时处理 `background-image` 背景图与封面；隐藏样式清理后转 Markdown（markdownify）。
-
-## Claude Code Skill
-
-仓库自带 [`skill/`](skill/)，安装后在 Claude Code 里说一句"帮我导出公众号文章"即可自动走完整流程：
-
-```bash
-git clone https://github.com/pixel-ju/wechat-mp-backup
-cp -r wechat-mp-backup/skill ~/.claude/skills/wechat-mp-backup
-```
 
 ## 免责声明
 

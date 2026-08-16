@@ -1,0 +1,19 @@
+{
+  "name": "pixel-ju",
+  "owner": { "name": "pixel-ju", "url": "https://github.com/pixel-ju" },
+  "metadata": {
+    "description": "Tools by pixel-ju. Currently: wechat-mp-backup — export all articles from your own WeChat Official Account."
+  },
+  "plugins": [
+    {
+      "name": "wechat-mp-backup",
+      "source": "./plugins/wechat-mp-backup",
+      "description": "一句话导出你自己的微信公众号全部历史文章（Markdown + 图片 + 原始 HTML）。Export every article from your own WeChat Official Account.",
+      "version": "1.0.0",
+      "author": { "name": "pixel-ju" },
+      "homepage": "https://github.com/pixel-ju/wechat-mp-backup",
+      "category": "productivity",
+      "keywords": ["wechat", "weixin", "公众号", "backup", "export", "markdown"]
+    }
+  ]
+}

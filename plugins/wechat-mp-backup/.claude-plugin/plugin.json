@@ -1,0 +1,10 @@
+{
+  "name": "wechat-mp-backup",
+  "description": "一句话导出你自己的微信公众号全部历史文章（Markdown + 图片 + 原始 HTML）。Export every article from your own WeChat Official Account.",
+  "version": "1.0.0",
+  "author": { "name": "pixel-ju", "url": "https://github.com/pixel-ju" },
+  "homepage": "https://github.com/pixel-ju/wechat-mp-backup",
+  "repository": "https://github.com/pixel-ju/wechat-mp-backup",
+  "license": "MIT",
+  "keywords": ["wechat", "weixin", "公众号", "backup", "export", "markdown"]
+}

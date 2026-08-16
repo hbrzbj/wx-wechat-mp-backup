@@ -7,7 +7,9 @@ author: pixel-ju (https://github.com/pixel-ju/wechat-mp-backup)
 
 # 微信公众号历史文章备份
 
-脚本与本 SKILL.md 同目录：`step1_list_articles.py`、`step2_download_articles.py`、`step3_wayback.py`、`make_index.py`。
+脚本与本 SKILL.md 同目录：`step1_list_articles.py`、`step2_download_articles.py`、`step3_wayback.py`、`make_index.py`
+（skill 安装在 `~/.claude/skills/wechat-mp-backup/` 或插件目录 `.../plugins/wechat-mp-backup/skills/wechat-mp-backup/`；
+用 `find ~/.claude -name step1_list_articles.py` 定位。找不到就 `git clone https://github.com/pixel-ju/wechat-mp-backup` 从仓库根目录取）。
 项目主页与完整说明：https://github.com/pixel-ju/wechat-mp-backup
 
 ## 何时使用

@@ -2,10 +2,35 @@
 
 [中文说明](README.md) | English
 
-> A one-shot backup tool for **WeChat Official Account (公众号) owners**: scan the QR code once to log in to
-> mp.weixin.qq.com, list every article you have ever published, and download each one as
-> **Markdown + all images + raw HTML + metadata**. Resumable. Works on macOS / Linux / Windows.
+> A one-shot backup tool for **WeChat Official Account (公众号) owners**: scan the QR code once, list every article you have ever published, and download each one as
+> **Markdown + all images + raw HTML + metadata**. Resumable. macOS / Linux / Windows.
 > **No Windows WeChat client, no packet-capture certificates, no third-party services.**
+
+## 🚀 Easiest way: install into Claude Code and just ask (recommended, no tech skills needed)
+
+If you use [Claude Code](https://claude.com/claude-code), you never need to touch a script. Install with two commands inside Claude Code:
+
+```
+/plugin marketplace add pixel-ju/wechat-mp-backup
+/plugin install wechat-mp-backup@pixel-ju
+```
+
+Then simply say:
+
+> **Export all articles from my WeChat Official Account**
+
+Claude installs the dependencies, opens a browser for you to **scan the QR code once**, pulls the full article list, downloads every article with its images, builds an index, and reports how many succeeded and which ones WeChat itself no longer serves. Scanning the QR code is the only thing you do.
+
+<details>
+<summary>Manual skill install (without the plugin marketplace)</summary>
+
+```bash
+git clone https://github.com/pixel-ju/wechat-mp-backup
+cp -r wechat-mp-backup/plugins/wechat-mp-backup/skills/wechat-mp-backup ~/.claude/skills/wechat-mp-backup
+```
+</details>
+
+🛠 Comfortable with a terminal and not using Claude Code? Running the scripts directly is just as easy — see [Quick start (script mode)](#quick-start-script-mode) below.
 
 ## Why another tool
 
@@ -37,7 +62,7 @@ to see Markdown with local images; `page_raw.html` is the full original WeChat p
 
 Plus `articles.json / articles.csv` (full article list), `download_log.json` (per-article status / failure reason) and `INDEX.md` (overview table).
 
-## Quick start
+## Quick start (script mode)
 
 ```bash
 git clone https://github.com/pixel-ju/wechat-mp-backup && cd wechat-mp-backup
@@ -74,15 +99,6 @@ python3 step3_wayback.py                                # optional: look up fail
 - Playwright drives your **system Chrome** (Playwright's bundled Chromium crashes / gets blocked on WeChat article pages, and plain `curl` only gets the verification page).
 - Listing: `cgi-bin/appmsgpublish?sub=list` (publish history, both mass-send and publish records); every raw page is saved to `raw_pages/`.
 - Body: `#js_content`, images from `data-src`; `background-image` URLs and the cover are also fetched; hidden-visibility styles are stripped before conversion to Markdown (markdownify).
-
-## Claude Code Skill
-
-The repo ships a [`skill/`](skill/) folder. Install it and Claude Code will run the whole flow when you ask it to "export my WeChat Official Account articles":
-
-```bash
-git clone https://github.com/pixel-ju/wechat-mp-backup
-cp -r wechat-mp-backup/skill ~/.claude/skills/wechat-mp-backup
-```
 
 ## Disclaimer
 
